@@ -20,7 +20,7 @@ public class Lustra3dButton extends View {
         pSub.setTypeface(Typeface.MONOSPACE); pSub.setTextAlign(Paint.Align.CENTER);
         pIcon.setStyle(Paint.Style.STROKE); pIcon.setStrokeCap(Paint.Cap.ROUND); pIcon.setStrokeWidth(4.5f);
     }
-    public void setPowerButton(boolean p) { isPower = p; } public void setRepeatAction(Runnable r) { repeatAct = r; }
+    public void setPowerButton(boolean p) { isPower = p; } public void setLabels(String t, String s) { title = t; subtitle = s; invalidate(); } public void setRepeatAction(Runnable r) { repeatAct = r; }
     public void setThemeColors(int acc, int topC, int botC) { accentColor = acc; baseTopColor = topC; baseBotColor = botC; invalidate(); }
     @Override public boolean onTouchEvent(MotionEvent e) {
         if (e.getAction() == MotionEvent.ACTION_DOWN) { isPressed = true; didRepeat = false; invalidate(); if (repeatAct != null) postDelayed(repeatTick, 350); }

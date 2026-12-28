@@ -13,13 +13,12 @@ cp build/unaligned.apk build/unsigned.apk
 zip -j build/unsigned.apk build/apk/classes.dex > /dev/null
 "$BT/zipalign" -f 4 build/unsigned.apk build/aligned.apk
 "$BT/apksigner" sign --ks release_keystore/release.jks --ks-key-alias lustra_release --ks-pass "pass:Lustra3D2026!" --key-pass "pass:Lustra3D2026!" --out lustra-rc.apk build/aligned.apk
-cp -f lustra-rc.apk releases/lustra-3d-v2.1-release.apk
+cp -f lustra-rc.apk releases/lustra-3d-v2.2-release.apk
 DEVICE=$(adb devices | awk 'NR>1 && $2=="device" {print $1; exit}')
 if [ -n "$DEVICE" ]; then
-    adb -s "$DEVICE" uninstall ru.diy.lustra 2>/dev/null || true
-    adb -s "$DEVICE" install lustra-rc.apk
-    adb -s "$DEVICE" shell am start -n ru.diy.lustra/.MainActivity
-    echo "==> v2.1 установлен на $DEVICE"
-else
-    echo "==> v2.1 собран: releases/lustra-3d-v2.1-release.apk"
+adb -s "$DEVICE" uninstall ru.diy.lustra 2>/dev/null || true
+adb -s "$DEVICE" install lustra-rc.apk
+adb -s "$DEVICE" shell pm grant ru.diy.lustra android.permission.RECORD_AUDIO 2>/dev/null || true
+adb -s "$DEVICE" shell am start -n ru.diy.lustra/.MainActivity
+echo "==> v2.2 установлен на $DEVICE"
 fi
