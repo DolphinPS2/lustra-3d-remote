@@ -3,7 +3,7 @@ import android.app.Activity; import android.content.Context; import android.grap
 import android.os.*; import android.view.*; import android.widget.*; import java.util.*;
 public class MainActivity extends Activity implements SensorEventListener {
     private FeronCodes ir; private Vibrator vib; private VfdDisplayView display; private LinearLayout root;
-    private SensorManager sensorMgr; private long lastShake = 0; private int themeIdx = 0; private CountDownTimer sleepTimer;
+    private SensorManager sensorMgr; private long lastShake = 0; private int themeIdx = 0; private boolean isMaxMode = false; private CountDownTimer sleepTimer;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final List<Lustra3dButton> themed = new ArrayList<>(); private final Random rnd = new Random(); private final String[][] NEON = {{"#00E5FF","#162033","#0D1320"},{"#FFB300","#291E10","#171108"},{"#D500F9","#241438","#130B1F"},{"#00E676","#11291E","#0A1711"},{"#FF1744","#2E1118","#1A090D"},{"#FFEA00","#1E1836","#110D21"},{"#2979FF","#111E38","#091121"},{"#FF4081","#2E1122","#1A0913"}};
     private final String[][] THEMES = {
@@ -22,10 +22,10 @@ public class MainActivity extends Activity implements SensorEventListener {
         root.addView(lbl("СЦЕНАРИИ ОСВЕЩЕНИЯ"));
         LinearLayout r1 = row(1f);
         r1.addView(tBtn("🎬 КИНОТЕАТР", "ТЁПЛЫЙ ВЕЧЕР", v -> macro("СЦЕНА: КИНОТЕАТР", new int[]{0xBC,0xBC,0xBC,0xBC})), cLp());
-        r1.addView(tBtn("🚀 ПОЛНЫЙ СВЕТ", "МАКС 100%", v -> macro("СЦЕНА: ПОЛНЫЙ СВЕТ", new int[]{FeronCodes.CMD_MODE_AC, FeronCodes.CMD_BRIGHT_UP, FeronCodes.CMD_BRIGHT_UP})), cLp());
+        r1.addView(tBtn("🚀 ПОЛНЫЙ СВЕТ", "МАКС 100%", v -> { isMaxMode = true; macro("СЦЕНА: ПОЛНЫЙ СВЕТ", new int[]{FeronCodes.CMD_MODE_AC, FeronCodes.CMD_BRIGHT_UP, FeronCodes.CMD_BRIGHT_UP}); }), cLp());
         root.addView(r1);
         LinearLayout r2 = row(1f);
-        r2.addView(tBtn("💤 СОН + ТАЙМЕР", "НОЧНИК 30 МИН", v -> { macro("СОН + ТАЙМЕР 30М", new int[]{FeronCodes.CMD_WARM_F5, FeronCodes.CMD_TIMER_A8}); startTimer(30); }), cLp());
+        r2.addView(tBtn("💤 СОН + ТАЙМЕР", "НОЧНИК 30 МИН", v -> { isMaxMode = false; macro("СОН + ТАЙМЕР 30М", new int[]{FeronCodes.CMD_WARM_F5, FeronCodes.CMD_TIMER_A8}); startTimer(30); }), cLp());
         r2.addView(tBtn("🌊 ВОЛНА СВЕТА", "РЕЛАКС-ЦИКЛ", v -> macro("СЦЕНА: ВОЛНА СВЕТА", new int[]{FeronCodes.CMD_WARM_F5, FeronCodes.CMD_NIGHT_EB, FeronCodes.CMD_COLD, FeronCodes.CMD_WARM_F5})), cLp());
         root.addView(r2);
         root.addView(lbl("ТОН И РЕЖИМЫ"));
@@ -34,8 +34,8 @@ public class MainActivity extends Activity implements SensorEventListener {
         r3.addView(fBtn("🔥 ТЁПЛЫЙ +", "3000K + ЯРЧЕ", "#FFA726", "#38220E", "#211307", v -> fire(FeronCodes.CMD_NIGHT_EB, "ТЁПЛЫЙ СВЕТ +")), cLp());
         root.addView(r3);
         LinearLayout r4 = row(1.05f);
-        r4.addView(tBtn("🌙 НОЧНИК / ТОН", "МИН. ЯРКОСТЬ", v -> fire(FeronCodes.CMD_WARM_F5, "НОЧНИК / СМЕНА ТОНА")), cLp());
-        r4.addView(tBtn("⚡ МАКС / ТОН", "100% ЯРКОСТЬ", v -> fire(FeronCodes.CMD_MODE_AC, "МАКС 100% / СМЕНА ТОНА")), cLp());
+        r4.addView(tBtn("🌙 НОЧНИК / ТОН", "МИН. ЯРКОСТЬ", v -> { isMaxMode = false; if (isMaxMode) fire(FeronCodes.CMD_MODE_AC, "ВСТРЯХ: МАКС / ТОН"); else fire(FeronCodes.CMD_WARM_F5, "ВСТРЯХ: НОЧНИК / ТОН"); }), cLp());
+        r4.addView(tBtn("⚡ МАКС / ТОН", "100% ЯРКОСТЬ", v -> { isMaxMode = true; fire(FeronCodes.CMD_MODE_AC, "МАКС 100% / СМЕНА ТОНА"); }), cLp());
         root.addView(r4);
         root.addView(lbl("ОСНОВНОЕ УПРАВЛЕНИЕ"));
         LinearLayout r5 = row(1.22f);
