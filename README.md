@@ -5,7 +5,7 @@
 Вес готового APK — всего **~25 КБ** (чистый Java 8 + кастомный 2D/3D Canvas рендеринг без сторонних библиотек).
 
 <p align="center">
-  <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases/latest/download/lustra-3d-v2.1-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.1-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases/download/v2.1/lustra-3d-v2.1-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.1-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
   <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases"><img src="https://img.shields.io/badge/ALL-RELEASES-00C853?style=for-the-badge&logo=github&logoColor=white" alt="All Releases"></a>
   <a href="https://github.com/DolphinPS2/lustra-3d-remote/blob/main/docs/FERON_TM70_CODES.txt"><img src="https://img.shields.io/badge/PROTOCOL-NECext_38kHz-FF9800?style=for-the-badge" alt="NECext 38kHz"></a>
   <a href="https://github.com/DolphinPS2/lustra-3d-remote/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-9C27B0?style=for-the-badge" alt="MIT License"></a>
