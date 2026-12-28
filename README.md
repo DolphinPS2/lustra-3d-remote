@@ -5,7 +5,7 @@
 Вес готового APK — всего **~25 КБ** (чистый Java 8 + кастомный 2D/3D Canvas рендеринг без сторонних библиотек).
 
 <p align="center">
-  <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases/latest/download/lustra-3d-v2.0-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.0-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases/latest/download/lustra-3d-v2.1-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.1-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
   <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases"><img src="https://img.shields.io/badge/ALL-RELEASES-00C853?style=for-the-badge&logo=github&logoColor=white" alt="All Releases"></a>
   <a href="https://github.com/DolphinPS2/lustra-3d-remote/blob/main/docs/FERON_TM70_CODES.txt"><img src="https://img.shields.io/badge/PROTOCOL-NECext_38kHz-FF9800?style=for-the-badge" alt="NECext 38kHz"></a>
   <a href="https://github.com/DolphinPS2/lustra-3d-remote/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-9C27B0?style=for-the-badge" alt="MIT License"></a>
@@ -29,10 +29,10 @@
 - **Стеклянный VFD-дисплей 120 Гц:** Бесшовный радужный перелив крупного статуса и двойной неоновой рамки, диагональный сапфировый луч и живой обратный отсчёт таймера сна.
 - **Автоповтор при удержании:** Длительное зажатие кнопок `ЯРКОСТЬ +` и `ЯРКОСТЬ −` плавно регулирует яркость без необходимости кликать много раз.
 - **Умные световые сценарии:**
-  - **Кинотеатр** — плавное приглушение света на 4 ступени без сбивания текущего тона.
+  - **🪄 Режим Гарри Поттера (Волшебная палочка):** распознавание жестов в воздухе по акселерометру — взмах вверх (`LUMOS` 100% холодный свет), взмах вниз (`NOX` выключение), взмах вбок (`LUMOS MAXIMA` перелив и максимум).
   - **Полный свет** — мгновенный вывод на 100% яркость.
   - **Сон + Таймер** — перевод в ночной минимум и активация встроенного 30-минутного таймера люстры.
-  - **Волна света** — мягкий релакс-перелив цветовой температуры.
+  - **🚨 Стробоскоп:** динамический диско-режим с циклическим переключением тонов и уровней яркости.
 
 ## Карта ИК-кодов (NECext, 38 кГц, адрес `0xA0 0xB7`, LSB first)
 
