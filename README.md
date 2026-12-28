@@ -5,10 +5,10 @@
 Вес готового APK — всего **~25 КБ** (чистый Java 8 + кастомный 2D/3D Canvas рендеринг без сторонних библиотек).
 
 <p align="center">
-  <a href="https://github.com"><img src="https://shields.io" alt="Download APK"></a>
-  <a href="https://github.com"><img src="https://shields.io" alt="All Releases"></a>
-  <img src="https://shields.io" alt="NECext 38kHz">
-  <img src="https://shields.io" alt="MIT License">
+  <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases/latest/download/lustra-3d-v2.0-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.0-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases"><img src="https://img.shields.io/badge/ALL-RELEASES-00C853?style=for-the-badge&logo=github&logoColor=white" alt="All Releases"></a>
+  <img src="https://img.shields.io/badge/PROTOCOL-NECext_38kHz-FF9800?style=for-the-badge" alt="NECext 38kHz">
+  <img src="https://img.shields.io/badge/LICENSE-MIT-9C27B0?style=for-the-badge" alt="MIT License">
 </p>
 
 <p align="center">
