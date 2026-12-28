@@ -5,6 +5,13 @@
 Вес готового APK — всего **~25 КБ** (чистый Java 8 + кастомный 2D/3D Canvas рендеринг без сторонних библиотек).
 
 <p align="center">
+  <a href="https://github.com"><img src="https://shields.io" alt="Download APK"></a>
+  <a href="https://github.com"><img src="https://shields.io" alt="All Releases"></a>
+  <img src="https://shields.io" alt="NECext 38kHz">
+  <img src="https://shields.io" alt="MIT License">
+</p>
+
+<p align="center">
   <img src="docs/screenshots/screen_main.png" width="320" alt="Люстра 3D — интерфейс пульта Feron TM70">
 </p>
 
