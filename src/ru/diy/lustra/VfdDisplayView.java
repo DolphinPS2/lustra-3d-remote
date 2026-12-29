@@ -1,7 +1,7 @@
 package ru.diy.lustra;
 import android.content.Context; import android.graphics.*; import android.view.*;
 public class VfdDisplayView extends View {
-    private String line1 = "ЛЮСТРА 3D • FERON TM70", line2 = "СИСТЕМА ГОТОВА", skinName = "НЕОН ЦИАН";
+    private String line1 = "ЛЮСТРА АЗКАБАНА • FERON TM70", line2 = "СИСТЕМА ГОТОВА", skinName = "НЕОН ЦИАН";
     private boolean leftHand = true; private Runnable onHandToggle;
     private int accent = Color.parseColor("#00E5FF"); private float pulse = 0f;
     private final Paint pBg = new Paint(Paint.ANTI_ALIAS_FLAG), pGlass = new Paint(Paint.ANTI_ALIAS_FLAG), pBorder = new Paint(Paint.ANTI_ALIAS_FLAG);
