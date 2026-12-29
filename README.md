@@ -1,55 +1,53 @@
 # Люстра Азкабана (Chandelier of Azkaban) — 3D IR Remote for Feron TM70 / AL5000
 
-Кастомный 3D ИК-пульт дистанционного управления для управляемых светодиодных светильников и люстр **Feron** (полная замена штатного пульта **Feron TM70**, арт. 23367) для смартфонов Android со встроенным ИК-передатчиком (POCO / Xiaomi / Redmi / Huawei / Honor).
-
-Вес готового APK — всего **~25 КБ** (чистый Java 8 + кастомный 2D/3D Canvas рендеринг без сторонних библиотек).
+[🇷🇺 Русский](#-люстра-азкабана) | [🇬🇧 English](#-chandelier-of-azkaban)
 
 <p align="center">
-  <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases/download/v2.2/lustra-3d-v2.2-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.2-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
-  <a href="https://github.com/DolphinPS2/lustra-3d-remote/releases"><img src="https://img.shields.io/badge/ALL-RELEASES-00C853?style=for-the-badge&logo=github&logoColor=white" alt="All Releases"></a>
-  <a href="https://github.com/DolphinPS2/lustra-3d-remote/blob/main/docs/FERON_TM70_CODES.txt"><img src="https://img.shields.io/badge/PROTOCOL-NECext_38kHz-FF9800?style=for-the-badge" alt="NECext 38kHz"></a>
-  <a href="https://github.com/DolphinPS2/lustra-3d-remote/blob/main/LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-9C27B0?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com"><img src="https://shields.io" alt="Download APK"></a>
+  <a href="https://github.com"><img src="https://shields.io" alt="Releases"></a>
+  <img src="https://shields.io" alt="NECext">
+  <img src="https://shields.io" alt="MIT">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/screen_main.png" width="320" alt="Люстра Азкабана — интерфейс пульта Feron TM70">
+  <img src="docs/screenshots/screen_main.png" width="320" alt="Люстра Азкабана — 3D ИК-пульт">
 </p>
 
-## Совместимые модели светильников и пультов
+---
 
-Приложение работает со всеми светильниками, комплектующимися инфракрасным пультом **Feron TM70** (протокол `NECext`, адрес `0xA0 0xB7`, частота 38 кГц):
-- **Серия AL5000 (Starlight и др.):** AL5000, AL5001, AL5002, AL5005, AL5010, AL5020, AL5030, AL5040, AL5050
-- **Серии AL5100 – AL5500:** AL5100, AL5110, AL5200, AL5210, AL5300, AL5400, AL5500, AL5540 (Rose), AL5560
-- **Серия AL699** и совместимые аналоги, использующие ИК-пульт TM70 *(кроме радиочастотных версий AL5120 / AL5220 / AL5230)*
+## 🇷🇺 Люстра Азкабана
 
-## Основные возможности
+Кастомный 3D ИК-пульт дистанционного управления для светодиодных светильников и люстр **Feron** (полная замена штатного пульта **Feron TM70**, арт. 23367) для смартфонов Android со встроенным ИК-передатчиком (POCO / Xiaomi / Redmi / Huawei / Honor). Вес APK — всего **~27 КБ** (чистый Java 8 + кастомный рендеринг на `Canvas` без внешних библиотек).
 
-- **3D-интерфейс и сатинированный металлический перелив:** Объёмные клавиши с 3D-фасками, пружинной физикой нажатия, виброоткликом, диагональным металлическим бликом и неоновой подсветкой.
-- **Живой спектр HSV и смена встряхиванием:** Каждое нажатие или лёгкое встряхивание смартфона переливает кнопки в случайные оттенки полного 360° спектра HSV.
-- **Стеклянный VFD-дисплей 120 Гц:** Бесшовный радужный перелив крупного статуса и двойной неоновой рамки, диагональный сапфировый луч и живой обратный отсчёт таймера сна.
-- **Автоповтор при удержании:** Длительное зажатие кнопок `ЯРКОСТЬ +` и `ЯРКОСТЬ −` плавно регулирует яркость без необходимости кликать много раз.
-- **Умные световые сценарии:**
-  - **🪄 Режим Гарри Поттера (Волшебная палочка):** голосовые заклинания при удержании (`Lumos`, `Lumos Maxima`, `Lumos Solem`, `Nox`, `Obscuro`, `Expelliarmus`, `Tempus`), Карта Мародёров по паролю «Алохомора», Табу на запретное имя и переключатель Левша/Правша.
-  - **Полный свет** — мгновенный вывод на 100% яркость.
-  - **Сон + Таймер** — перевод в ночной минимум и активация встроенного 30-минутного таймера люстры.
-  - **🚨 Стробоскоп:** динамический диско-режим с циклическим переключением тонов и уровней яркости.
+### Основные возможности
+- **3D-клавиши и живой спектр HSV:** объёмные кнопки с металлическим переливом, виброоткликом и случайными оттенками 360° спектра при каждом нажатии.
+- **Стеклянный VFD-дисплей 120 Гц:** радужный градиент статуса и рамки, диагональный блик и таймер обратного отсчёта.
+- **🪄 Палочка Гарри и Карта Мародёров:** зажмите кнопку и произнесите заклинание (`Lumos`, `Lumos Maxima`, `Lumos Solem`, `Nox`, `Obscuro`, `Expelliarmus`, `Tempus`). Пароль **«Алохомора»** открывает переливающийся свиток с титрами заклинаний, а произнесение запретного имени запускает **Табу**.
+- **⇄ Режим Левша / Правша:** мгновенное зеркальное переключение всех рядов кнопок в правом верхнем углу дисплея с запоминанием выбора.
+- **🚨 Стробоскоп и умное встряхивание:** динамический диско-режим и смена тона встряхиванием с сохранением текущей яркости.
 
-## Карта ИК-кодов (NECext, 38 кГц, адрес `0xA0 0xB7`, LSB first)
+### Совместимость и ИК-коды (`NECext`, 38 кГц, адрес `0xA0 0xB7`, LSB first)
+- **Модели:** Feron AL5000–AL5560, AL699 и аналоги с ИК-пультом TM70 *(кроме RF-моделей)*.
+- **Коды:** `0xE9` Питание · `0xAB` Яркость + · `0xBC` Яркость − · `0xEF` Холодный + · `0xEB` Тёплый + · `0xF5` Ночник/Тон · `0xAC` Макс 100%/Тон · `0xA8` Таймер 30 мин.
 
-| Функция | Код (Hex) | Описание работы контроллера |
-| :--- | :---: | :--- |
-| **Питание** | `0xE9` | Включение / Выключение люстры |
-| **Яркость + / −** | `0xAB` / `0xBC` | Плавная регулировка яркости (поддерживает зажатие) |
-| **Холодный +** | `0xEF` | Переход в холодный тон (6500K) + подъём яркости |
-| **Тёплый +** | `0xEB` | Переход в тёплый тон (3000K) + подъём яркости |
-| **Ночник / Тон** | `0xF5` | Сброс в минимальную яркость + смена тона |
-| **Макс 100% / Тон** | `0xAC` | Мгновенный максимум 100% + смена тона |
-| **Таймер 30 мин** | `0xA8` | Активация аппаратного таймера отключения |
+---
 
-## Консольная сборка (без Android Studio)
+## 🇬🇧 Chandelier of Azkaban
 
+Custom 3D IR remote control for **Feron** LED ceiling lights and chandeliers (full replacement for the **Feron TM70** remote) on Android devices with an IR blaster (POCO / Xiaomi / Redmi / Huawei / Honor). Built in pure Java 8 + custom `Canvas` graphics with zero dependencies (**~27 KB APK**).
+
+### Key Features
+- **3D Metallic UI & Live HSV Spectrum:** tactile 3D buttons with specular sheen, haptic feedback, and dynamic 360° HSV color shifting.
+- **120Hz Glass VFD Display:** seamless rainbow gradient border and status text, sapphire glass sweep, and live sleep countdown.
+- **🪄 Harry Potter Wand & Marauder Map:** hold the wand button to cast voice spells (`Lumos`, `Lumos Maxima`, `Lumos Solem`, `Nox`, `Obscuro`, `Expelliarmus`, `Tempus`). Say **"Alohomora"** to reveal the rainbow credits scroll, or dare to speak **He-Who-Must-Not-Be-Named** to trigger the Taboo.
+- **⇄ Left / Right Hand Mode:** tap the top-right badge on the VFD screen to mirror all button rows instantly for left- or right-handed use.
+- **🚨 Stroboscope & Context Shake:** party strobe mode and smart shake-to-switch-tone that preserves brightness.
+
+### Compatibility & IR Protocol (`NECext`, 38 kHz, address `0xA0 0xB7`, LSB first)
+- **Supported Lights:** Feron AL5000–AL5560, AL699, and TM70-compatible IR fixtures *(excludes RF-only models)*.
+- **Hex Codes:** `0xE9` Power · `0xAB` Brightness + · `0xBC` Brightness − · `0xEF` Cool + · `0xEB` Warm + · `0xF5` Night/Tone · `0xAC` Max 100%/Tone · `0xA8` 30m Timer.
+
+### Build from Source
 ```bash
 ./build.sh
 ```
-
-Готовый подписанный APK доступен в разделе [Releases](../../releases).
