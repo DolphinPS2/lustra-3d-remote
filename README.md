@@ -3,10 +3,10 @@
 [🇷🇺 Русский](#-люстра-азкабана) | [🇬🇧 English](#-chandelier-of-azkaban)
 
 <p align="center">
-  <a href="https://github.com"><img src="https://shields.io" alt="Download APK"></a>
-  <a href="https://github.com"><img src="https://shields.io" alt="Releases"></a>
-  <img src="https://shields.io" alt="NECext">
-  <img src="https://shields.io" alt="MIT">
+  <a href="https://https://github.com/releases/download/v2.2/lustra-3d-v2.2-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.2-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="https://https://github.com/releases"><img src="https://img.shields.io/badge/ALL-RELEASES-00C853?style=for-the-badge&logo=github&logoColor=white" alt="Releases"></a>
+  <img src="https://img.shields.io/badge/PROTOCOL-NECext_38kHz-FF9800?style=for-the-badge" alt="NECext">
+  <img src="https://img.shields.io/badge/LICENSE-MIT-9C27B0?style=for-the-badge" alt="MIT">
 </p>
 
 <p align="center">
