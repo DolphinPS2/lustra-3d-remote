@@ -3,14 +3,14 @@
 [🇷🇺 Русский](#-люстра-азкабана) | [🇬🇧 English](#-chandelier-of-azkaban)
 
 <p align="center">
-  <a href="https://https://github.com/releases/download/v2.2/lustra-3d-v2.2-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.2-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
-  <a href="https://https://github.com/releases"><img src="https://img.shields.io/badge/ALL-RELEASES-00C853?style=for-the-badge&logo=github&logoColor=white" alt="Releases"></a>
+  <a href="https://github.com/DolphinPS2/lustra-azkabana-remote/releases/download/v2.2/lustra-3d-v2.2-release.apk"><img src="https://img.shields.io/badge/DOWNLOAD-APK_v2.2-0088FF?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="https://github.com/DolphinPS2/lustra-azkabana-remote/releases"><img src="https://img.shields.io/badge/ALL-RELEASES-00C853?style=for-the-badge&logo=github&logoColor=white" alt="Releases"></a>
   <img src="https://img.shields.io/badge/PROTOCOL-NECext_38kHz-FF9800?style=for-the-badge" alt="NECext">
   <img src="https://img.shields.io/badge/LICENSE-MIT-9C27B0?style=for-the-badge" alt="MIT">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/screen_main.png" width="320" alt="Люстра Азкабана — 3D ИК-пульт">
+  <img src="docs/screenshots/screen_azkaban.png" width="320" alt="Люстра Азкабана — 3D ИК-пульт">
 </p>
 
 ---
