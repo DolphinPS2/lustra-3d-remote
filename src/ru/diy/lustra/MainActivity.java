@@ -3,7 +3,7 @@ import android.animation.ObjectAnimator; import android.app.Activity; import and
 import android.graphics.*; import android.hardware.*; import android.os.*; import android.view.*; import android.widget.*; import java.util.*;
 public class MainActivity extends Activity implements SensorEventListener {
     private FeronCodes ir; private Vibrator vib; private VfdDisplayView display; private LinearLayout root;
-    private FrameLayout outer; private ScrollView scrollBox; private TextView scrollTv; private ObjectAnimator scrollAnim;
+    private FrameLayout outer; private FrameLayout scrollBox; private TextView scrollTv; private ObjectAnimator scrollAnim;
     private SensorManager sensorMgr; private long lastShake = 0; private int themeIdx = 0; private boolean isMaxMode = false, isLightOn = true, leftHand = true;
     private boolean discoOn = false; private int discoStep = 0; private VoiceSpellCaster voice; private Lustra3dButton btnVoice;
     private SharedPreferences prefs; private final List<LinearLayout> rows = new ArrayList<>();
@@ -16,7 +16,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         ir = new FeronCodes(this); vib = (Vibrator) getSystemService(VIBRATOR_SERVICE); sensorMgr = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
         voice = new VoiceSpellCaster(this, new VoiceSpellCaster.Callback() {
             public void onState(String st, boolean on) { if (st != null) display.setStatus(st); btnVoice.setLabels("🪄 ПАЛОЧКА ГАРРИ", on ? "🪄" : "ЗАЖМИ И СКАЖИ"); btnVoice.setThemeColors(Color.parseColor(on?"#FFD740":"#D500F9"), Color.parseColor(on?"#3D2B05":"#241438"), Color.parseColor(on?"#1F1502":"#130B1F")); }
-            public void onCommand(String lbl, int cmd, String ex) { if ("NOX".equals(ex)) { if (!isLightOn) { display.setStatus("🌑 УЖЕ ТЬМА"); return; } isLightOn = false; isMaxMode = false; fire(0xE9, lbl); return; } if ("LUMOS".equals(ex)) { if (isLightOn && isMaxMode) { display.setStatus("🪄 УЖЕ СВЕТЛО"); return; } isLightOn = true; isMaxMode = true; fire(0xAC, lbl); return; } if ("MAX".equals(ex)) isMaxMode = true; else if ("MIN".equals(ex)) isMaxMode = false; isLightOn = true; if ("DISCO".equals(ex)) { toggleDisco(); return; } if ("TIMER".equals(ex)) startTimer(30); if (cmd != 0) fire(cmd, lbl); }
+            public void onCommand(String lbl, int cmd, String ex) { if ("MAX".equals(ex)) isMaxMode = true; else if ("MIN".equals(ex)) isMaxMode = false; if ("DISCO".equals(ex)) { toggleDisco(); return; } if ("TIMER".equals(ex)) startTimer(30); if (cmd != 0) fire(cmd, lbl); }
             public void onSecretScroll(String txt) { showGrimoire(txt); }
         });
         int sbH = 0, rId = getResources().getIdentifier("status_bar_height", "dimen", "android"); if (rId > 0) sbH = getResources().getDimensionPixelSize(rId);
@@ -41,13 +41,17 @@ public class MainActivity extends Activity implements SensorEventListener {
         LinearLayout r6 = row(1.25f);
         Lustra3dButton pwr = fBtn("ПИТАНИЕ", "ВКЛ / ВЫКЛ", "#FF5252", "#451216", "#26090B", v -> { if (sleepTimer != null) sleepTimer.cancel(); isLightOn = !isLightOn; fire(0xE9, "ПИТАНИЕ ВКЛ / ВЫКЛ"); }); pwr.setPowerButton(true);
         addPair(r6, tBtn("⏱ ТАЙМЕР", "30 МИНУТ", v -> { fire(0xA8, "ТАЙМЕР 30 МИН АКТИВЕН"); startTimer(30); }), pwr); root.addView(r6);
-        scrollBox = new ScrollView(this); scrollBox.setBackgroundColor(Color.parseColor("#EB141008")); scrollBox.setVisibility(View.GONE);
-        scrollTv = new TextView(this); scrollTv.setTextColor(Color.parseColor("#FFD740")); scrollTv.setTextSize(21f); scrollTv.setTypeface(Typeface.SERIF, Typeface.BOLD); scrollTv.setPadding(48, 700, 48, 900);
+        scrollBox = new FrameLayout(this); scrollBox.setVisibility(View.GONE);
+        android.graphics.drawable.GradientDrawable gd = new android.graphics.drawable.GradientDrawable(android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[]{Color.parseColor("#FA0D0906"), Color.parseColor("#FA1B1209"), Color.parseColor("#FA0D0906")});
+        gd.setCornerRadius(42f); gd.setStroke(4, Color.parseColor("#FFD740")); scrollBox.setBackground(gd);
+        FrameLayout.LayoutParams lpS = new FrameLayout.LayoutParams(-1, -1); lpS.setMargins(28, sbH + 28, 28, 165); scrollBox.setLayoutParams(lpS);
+        scrollTv = new TextView(this); scrollTv.setTextColor(Color.parseColor("#FFE082")); scrollTv.setTextSize(20f); scrollTv.setLineSpacing(10f, 1.15f);
+        scrollTv.setTypeface(Typeface.SERIF, Typeface.BOLD); scrollTv.setShadowLayer(8f, 0f, 2f, Color.BLACK); scrollTv.setPadding(44, 24, 44, 24);
         scrollBox.addView(scrollTv); outer.addView(root); outer.addView(scrollBox); setContentView(outer); applyTheme();
     }
     private void addPair(LinearLayout r, View left, View right) { rows.add(r); if (leftHand) { r.addView(left, cLp()); r.addView(right, cLp()); } else { r.addView(right, cLp()); r.addView(left, cLp()); } }
     private void toggleHand() { leftHand = !leftHand; prefs.edit().putBoolean("left_hand", leftHand).apply(); display.setLeftHand(leftHand, this::toggleHand); vib(35); for (LinearLayout r : rows) { View v0 = r.getChildAt(0), v1 = r.getChildAt(1); r.removeAllViews(); r.addView(v1, cLp()); r.addView(v0, cLp()); } display.setStatus(leftHand ? "🪄 РЕЖИМ: ЛЕВША" : "🪄 РЕЖИМ: ПРАВША"); }
-    private void showGrimoire(String txt) { vib(60); scrollTv.setText(txt); scrollBox.setScrollY(0); scrollBox.setVisibility(View.VISIBLE); scrollBox.post(() -> { scrollAnim = ObjectAnimator.ofInt(scrollBox, "scrollY", 0, Math.max(900, scrollTv.getHeight())); scrollAnim.setDuration(15000); scrollAnim.start(); }); }
+    private void showGrimoire(String txt) { vib(60); scrollTv.setText(txt); scrollBox.setVisibility(View.VISIBLE); scrollBox.post(() -> { float hBox = scrollBox.getHeight(), hTxt = scrollTv.getHeight(); scrollAnim = ObjectAnimator.ofFloat(scrollTv, "translationY", hBox * 0.85f, -hTxt); scrollAnim.setDuration(16000); scrollAnim.setInterpolator(new android.view.animation.LinearInterpolator()); scrollAnim.setRepeatCount(android.animation.ValueAnimator.INFINITE); scrollAnim.start(); }); }
     private void hideGrimoire() { if (scrollAnim != null) scrollAnim.cancel(); scrollBox.setVisibility(View.GONE); }
     @Override public void onRequestPermissionsResult(int rc, String[] p, int[] g) { if (rc == 101 && g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) display.setStatus("🪄 ДОСТУП ДАН! ЗАЖМИ"); }
     private void toggleDisco() { discoOn = !discoOn; vib(40); if (discoOn) { display.setStatus("🚨 СТРОБОСКОП ВКЛ"); handler.post(discoTask); } else { stopDisco(); display.setStatus("СТРОБОСКОП СТОП"); } }
