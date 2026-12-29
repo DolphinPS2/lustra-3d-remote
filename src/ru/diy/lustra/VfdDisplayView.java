@@ -1,7 +1,8 @@
 package ru.diy.lustra;
-import android.content.Context; import android.graphics.*; import android.view.View;
+import android.content.Context; import android.graphics.*; import android.view.*;
 public class VfdDisplayView extends View {
     private String line1 = "ЛЮСТРА 3D • FERON TM70", line2 = "СИСТЕМА ГОТОВА", skinName = "НЕОН ЦИАН";
+    private boolean leftHand = true; private Runnable onHandToggle;
     private int accent = Color.parseColor("#00E5FF"); private float pulse = 0f;
     private final Paint pBg = new Paint(Paint.ANTI_ALIAS_FLAG), pGlass = new Paint(Paint.ANTI_ALIAS_FLAG), pBorder = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pTitle = new Paint(Paint.ANTI_ALIAS_FLAG), pMain = new Paint(Paint.ANTI_ALIAS_FLAG), pSkin = new Paint(Paint.ANTI_ALIAS_FLAG), pDot = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -14,6 +15,11 @@ public class VfdDisplayView extends View {
     }
     public void setStatus(String s) { line2 = s; pulse = 1f; invalidate(); }
     public void setTheme(String sk, int acc) { skinName = sk; accent = acc; invalidate(); }
+    public void setLeftHand(boolean lh, Runnable toggle) { leftHand = lh; onHandToggle = toggle; invalidate(); }
+    @Override public boolean onTouchEvent(MotionEvent e) {
+        if (e.getAction() == MotionEvent.ACTION_UP && e.getX() > getWidth() * 0.58f && e.getY() < getHeight() * 0.45f && onHandToggle != null) { onHandToggle.run(); return true; }
+        return super.onTouchEvent(e);
+    }
     @Override protected void onDraw(Canvas c) {
         float w = getWidth(), h = getHeight(); rect.set(10f, 10f, w - 10f, h - 10f);
         pBg.setShader(new LinearGradient(0, 0, 0, h, Color.parseColor("#131722"), Color.parseColor("#0A0D14"), Shader.TileMode.CLAMP)); c.drawRoundRect(rect, 34f, 34f, pBg);
@@ -25,12 +31,13 @@ public class VfdDisplayView extends View {
         pBorder.setShader(new LinearGradient(flow, 0, flow + span, h, cols, null, Shader.TileMode.REPEAT));
         pBorder.setAlpha(65); pBorder.setStrokeWidth(7f); c.drawRoundRect(rect, 34f, 34f, pBorder);
         pBorder.setAlpha(210); pBorder.setStrokeWidth(2.5f); c.drawRoundRect(rect, 34f, 34f, pBorder); pBorder.setShader(null);
-        if (pulse > 0.02f) pulse *= 0.88f; float botY = h * 0.83f;
+        if (pulse > 0.02f) pulse *= 0.88f; float botY = h * 0.85f;
         pDot.setColor(accent); pDot.setAlpha((int)(80 + 175 * pulse)); c.drawCircle(42f, botY - 8f, 8f + 4f * pulse, pDot);
         pTitle.setColor(accent); c.drawText(line1, 64f, botY, pTitle);
-        pSkin.setColor(accent); pSkin.setAlpha(190); c.drawText("◈ " + skinName, w - 34f, botY, pSkin);
+        pSkin.setColor(accent); pSkin.setAlpha(215); c.drawText(leftHand ? "🪄 ЛЕВША ⇄" : "🪄 ПРАВША ⇄", w - 34f, h * 0.24f, pSkin);
+        pSkin.setAlpha(185); c.drawText("◈ " + skinName, w - 34f, botY, pSkin);
         float sz = 72f; pMain.setTextSize(sz); while (pMain.measureText(line2) > w - 70f && sz > 34f) { sz -= 2f; pMain.setTextSize(sz); }
-        pMain.setShader(new LinearGradient(flow, 0, flow + span, 0, cols, null, Shader.TileMode.REPEAT)); c.drawText(line2, w / 2f, h * 0.50f, pMain);
+        pMain.setShader(new LinearGradient(flow, 0, flow + span, 0, cols, null, Shader.TileMode.REPEAT)); c.drawText(line2, w / 2f, h * 0.56f, pMain);
         postInvalidateOnAnimation();
     }
 }

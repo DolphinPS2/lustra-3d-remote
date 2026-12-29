@@ -5,7 +5,7 @@ import android.view.*;
 public class Lustra3dButton extends View {
     private String title, subtitle;
     private int accentColor, baseTopColor, baseBotColor;
-    private boolean isPower = false, isPressed = false, didRepeat = false; private Runnable repeatAct; private final Runnable repeatTick = new Runnable() { public void run() { if (isPressed && repeatAct != null) { didRepeat = true; repeatAct.run(); postDelayed(this, 260); } } };
+    private boolean isPower = false, isPressed = false, didRepeat = false; private Runnable repeatAct, holdDownAct, holdUpAct; private final Runnable repeatTick = new Runnable() { public void run() { if (isPressed && repeatAct != null) { didRepeat = true; repeatAct.run(); postDelayed(this, 260); } } };
     private float pressAnim = 0f;
     private final Paint pShadow = new Paint(Paint.ANTI_ALIAS_FLAG), pGlow = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint pBody = new Paint(Paint.ANTI_ALIAS_FLAG), pBevel = new Paint(Paint.ANTI_ALIAS_FLAG), pMetal = new Paint(Paint.ANTI_ALIAS_FLAG); private final float phase = (float)(Math.random() * 6000);
@@ -20,12 +20,12 @@ public class Lustra3dButton extends View {
         pSub.setTypeface(Typeface.MONOSPACE); pSub.setTextAlign(Paint.Align.CENTER);
         pIcon.setStyle(Paint.Style.STROKE); pIcon.setStrokeCap(Paint.Cap.ROUND); pIcon.setStrokeWidth(4.5f);
     }
-    public void setPowerButton(boolean p) { isPower = p; } public void setLabels(String t, String s) { title = t; subtitle = s; invalidate(); } public void setRepeatAction(Runnable r) { repeatAct = r; }
+    public void setPowerButton(boolean p) { isPower = p; } public void setLabels(String t, String s) { title = t; subtitle = s; invalidate(); } public void setRepeatAction(Runnable r) { repeatAct = r; } public void setHoldCallbacks(Runnable d, Runnable u) { holdDownAct = d; holdUpAct = u; }
     public void setThemeColors(int acc, int topC, int botC) { accentColor = acc; baseTopColor = topC; baseBotColor = botC; invalidate(); }
     @Override public boolean onTouchEvent(MotionEvent e) {
-        if (e.getAction() == MotionEvent.ACTION_DOWN) { isPressed = true; didRepeat = false; invalidate(); if (repeatAct != null) postDelayed(repeatTick, 350); }
-        else if (e.getAction() == MotionEvent.ACTION_UP) { isPressed = false; removeCallbacks(repeatTick); invalidate(); if (!didRepeat) performClick(); }
-        else if (e.getAction() == MotionEvent.ACTION_CANCEL) { isPressed = false; removeCallbacks(repeatTick); invalidate(); }
+        if (e.getAction() == MotionEvent.ACTION_DOWN) { isPressed = true; didRepeat = false; invalidate(); if (repeatAct != null) postDelayed(repeatTick, 350); if (holdDownAct != null) holdDownAct.run(); }
+        else if (e.getAction() == MotionEvent.ACTION_UP) { isPressed = false; removeCallbacks(repeatTick); invalidate(); if (holdUpAct != null) holdUpAct.run(); else if (!didRepeat) performClick(); }
+        else if (e.getAction() == MotionEvent.ACTION_CANCEL) { isPressed = false; removeCallbacks(repeatTick); invalidate(); if (holdUpAct != null) holdUpAct.run(); }
         return true;
     }
     @Override protected void onDraw(Canvas c) {
