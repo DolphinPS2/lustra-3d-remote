@@ -1,4 +1,4 @@
-# Люстра 3D (Lustra 3D) — 3D IR Remote for Feron TM70 / AL5000
+# Люстра Азкабана (Chandelier of Azkaban) — 3D IR Remote for Feron TM70 / AL5000
 
 Кастомный 3D ИК-пульт дистанционного управления для управляемых светодиодных светильников и люстр **Feron** (полная замена штатного пульта **Feron TM70**, арт. 23367) для смартфонов Android со встроенным ИК-передатчиком (POCO / Xiaomi / Redmi / Huawei / Honor).
 
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/screen_main.png" width="320" alt="Люстра 3D — интерфейс пульта Feron TM70">
+  <img src="docs/screenshots/screen_main.png" width="320" alt="Люстра Азкабана — интерфейс пульта Feron TM70">
 </p>
 
 ## Совместимые модели светильников и пультов
